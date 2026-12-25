@@ -1,0 +1,76 @@
+{
+  "name": "aghfind-mcp",
+  "version": "0.1.0",
+  "description": "AGH 社区插件：把 dshfind.com 的插件检索 MCP 服务（stdio，npx dshfind-mcp）声明为 AGH 连接，并提供连接就绪自检与插件检索使用约定技能。",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "mcp.json",
+    "SETUP.md",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "agnes-plugin",
+    "mcp",
+    "model-context-protocol",
+    "plugin-search",
+    "plugin-discovery",
+    "plugin-catalog",
+    "dshfind"
+  ],
+  "homepage": "https://dshfind.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hikariming/dshfind.git",
+    "directory": "packages/dshfind-mcp"
+  },
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0",
+    "node": ">=20"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills"
+        ],
+        "metadata": {
+          "displayName": "dshfind 插件检索接入",
+          "summary": "把 dshfind.com 的插件检索 MCP 服务（stdio）声明为 AGH 连接，并提供连接自检工具与检索使用约定技能。",
+          "description": "上游 dshfind-mcp 是一个零依赖的 stdio MCP 服务，对外提供 5 个工具：搜索插件、检查单个插件、并排对比两个插件、查找替代品、查看趋势榜。本插件用 mcp.json 原样声明该 stdio 连接（npx -y dshfind-mcp），工具面由服务端 tools/list 自己注册；另注册一个只读工具 dshfind_connection_status 报告 npx 是否就位、上游包能否解析、当前 base URL 覆盖情况，并可选地探测接口可达性，失败时给出可复制的修复步骤；同时附带 dshfind-plugin-discovery 技能说明检索参数、结果字段与引用纪律。不复制、不伪造上游工具，安装期不发起网络请求。",
+          "locales": {
+            "en": {
+              "displayName": "dshfind plugin discovery bridge",
+              "summary": "Declares the dshfind.com plugin-catalog MCP server (stdio) as an AGH connection, with a readiness check tool and a discovery-usage skill.",
+              "description": "The upstream dshfind-mcp package is a zero-dependency stdio MCP server exposing five tools: search plugins, inspect one plugin, compare two plugins, find alternatives, and read trending boards. This plugin declares that same stdio connection in mcp.json (npx -y dshfind-mcp), so the tool surface is whatever the server lists; it also registers one read-only tool, dshfind_connection_status, that reports npx availability, local resolution of the upstream package and the base URL overrides in effect, with an optional reachability probe and copyable fix steps, plus a dshfind-plugin-discovery skill covering query parameters, result fields and citation discipline. No upstream tool is copied or fabricated, and nothing is fetched at install time."
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills",
+      "mcp"
+    ],
+    "metadata": {
+      "displayName": "dshfind 插件检索接入",
+      "summary": "把 dshfind.com 的插件检索 MCP 服务（stdio）声明为 AGH 连接，并提供连接自检工具与检索使用约定技能。",
+      "description": "上游 dshfind-mcp 是一个零依赖的 stdio MCP 服务，对外提供 5 个工具：搜索插件、检查单个插件、并排对比两个插件、查找替代品、查看趋势榜。本插件用 mcp.json 原样声明该 stdio 连接（npx -y dshfind-mcp），工具面由服务端 tools/list 自己注册；另注册一个只读工具 dshfind_connection_status 报告 npx 是否就位、上游包能否解析、当前 base URL 覆盖情况，并可选地探测接口可达性，失败时给出可复制的修复步骤；同时附带 dshfind-plugin-discovery 技能说明检索参数、结果字段与引用纪律。不复制、不伪造上游工具，安装期不发起网络请求。",
+      "locales": {
+        "en": {
+          "displayName": "dshfind plugin discovery bridge",
+          "summary": "Declares the dshfind.com plugin-catalog MCP server (stdio) as an AGH connection, with a readiness check tool and a discovery-usage skill.",
+          "description": "The upstream dshfind-mcp package is a zero-dependency stdio MCP server exposing five tools: search plugins, inspect one plugin, compare two plugins, find alternatives, and read trending boards. This plugin declares that same stdio connection in mcp.json (npx -y dshfind-mcp), so the tool surface is whatever the server lists; it also registers one read-only tool, dshfind_connection_status, that reports npx availability, local resolution of the upstream package and the base URL overrides in effect, with an optional reachability probe and copyable fix steps, plus a dshfind-plugin-discovery skill covering query parameters, result fields and citation discipline. No upstream tool is copied or fabricated, and nothing is fetched at install time."
+        }
+      }
+    }
+  }
+}

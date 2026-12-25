@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "dshfind": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "dshfind-mcp"
+      ]
+    }
+  }
+}

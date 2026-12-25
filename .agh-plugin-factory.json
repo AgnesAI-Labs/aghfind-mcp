@@ -1,8 +1,10 @@
 {
   "managedBy": "agh-plugin-factory",
-  "phase": "initializing",
   "packageName": "aghfind-mcp",
+  "version": "0.1.0",
   "canonicalId": "npm:dshfind-mcp@0.1.0",
+  "originRepo": "hikariming/dshfind",
   "sourceDigest": "sha256:253026287c7d21a07f3fdbec6865f179603569530facb2e4383a78912f59e118",
-  "candidateDigest": "sha256:afb5b0b2360250af00464839bb4754f3ce9e7d061ca538fc36473d7606def7fa"
+  "candidateDigest": "sha256:afb5b0b2360250af00464839bb4754f3ce9e7d061ca538fc36473d7606def7fa",
+  "updatedAt": "2026-12-25T02:36:45.416Z"
 }
